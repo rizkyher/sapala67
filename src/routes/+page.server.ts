@@ -15,9 +15,9 @@ export const load: PageServerLoad = async ({ platform }) => {
 };
 
 const contactSchema = z.object({
-	name: z.string().min(2, 'Nama minimal 2 karakter'),
-	email: z.string().email('Format email tidak valid'),
-	message: z.string().min(10, 'Pesan minimal 10 karakter')
+	name: z.string().trim().min(2, 'Nama minimal 2 karakter').max(100, 'Nama maksimal 100 karakter'),
+	email: z.string().trim().max(200, 'Email terlalu panjang').email('Format email tidak valid'),
+	message: z.string().trim().min(10, 'Pesan minimal 10 karakter').max(4000, 'Pesan maksimal 4.000 karakter')
 });
 
 export const actions: Actions = {

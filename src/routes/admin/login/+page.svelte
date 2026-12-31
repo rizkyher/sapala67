@@ -3,17 +3,17 @@
 	let { form } = $props();
 </script>
 
-<svelte:head><title>Masuk — Admin SAPALA 67</title></svelte:head>
+<svelte:head><title>Masuk | Admin SAPALA 67</title></svelte:head>
 
-<div class="flex min-h-[100dvh] items-center justify-center px-4 py-8">
+<main class="flex min-h-[100dvh] items-center justify-center px-4 py-8">
 	<div class="w-full max-w-sm">
 		<div class="mb-6 text-center">
-			<img src="/logo.png" alt="SAPALA 67" class="mx-auto mb-3 h-16 w-16 rounded-full ring-2 ring-white/20" />
+			<img src="/images/emblem-96.webp" alt="SAPALA 67" class="mx-auto mb-3 h-16 w-16 rounded-full" />
 			<h1 class="font-heading text-2xl font-bold text-white">Panel Admin</h1>
 			<p class="text-sm text-sapala-sky">SAPALA 67</p>
 		</div>
 
-		<form method="POST" class="space-y-4 rounded-2xl bg-white p-5 shadow-emblem sm:p-6">
+		<form method="POST" class="space-y-4 rounded-2xl bg-white p-5 sm:p-6">
 			{#if form?.error}
 				<p class="rounded-lg border border-sapala-red/30 bg-sapala-red/10 px-3 py-2 text-sm text-sapala-red">{form.error}</p>
 			{/if}
@@ -28,4 +28,4 @@
 			<button class="btn-primary w-full justify-center py-2.5"><LogIn class="h-4 w-4" /> Masuk</button>
 		</form>
 	</div>
-</div>
+</main>

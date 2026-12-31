@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 
-Sitemap: https://sapala67.id/sitemap.xml
+Sitemap: https://sapala67.pages.dev/sitemap.xml

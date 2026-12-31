@@ -1,4 +1,5 @@
 import { slugify } from '$lib/utils/slug';
+import { readingTime } from '$lib/utils/text';
 import type { Article, EventItem } from './db';
 
 export function parseArticle(fd: FormData): Partial<Article> {
@@ -9,7 +10,7 @@ export function parseArticle(fd: FormData): Partial<Article> {
 		category: String(fd.get('category') ?? '').trim() || 'Umum',
 		author: String(fd.get('author') ?? '').trim() || 'Tim Redaksi',
 		date: String(fd.get('date') ?? '').trim() || new Date().toISOString().slice(0, 10),
-		read_time: String(fd.get('read_time') ?? '').trim() || '5 menit',
+		read_time: readingTime(String(fd.get('content') ?? '')),
 		image: String(fd.get('image') ?? '').trim(),
 		excerpt: String(fd.get('excerpt') ?? '').trim(),
 		content: String(fd.get('content') ?? '').trim(),

@@ -1,114 +1,129 @@
 <script lang="ts">
-	import { MapPin, Mail, Phone, Instagram, Youtube, MessageCircle, Heart, ArrowUp, Compass } from 'lucide-svelte';
-	import { siteData, navLinks } from '$lib/data/site';
+	import { Volume2, VolumeX } from 'lucide-svelte';
+	import terrain from '$lib/data/terrain.json';
+	import { navLinks, siteData } from '$lib/data/site';
+	import { ambient, toggleAmbient } from '$lib/motion/ambient.svelte';
+	import { formatCoord } from '$lib/utils/geo';
 
-	function scrollToTop() {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
-	}
+	const year = new Date().getFullYear();
+	const ridge = (i: number) => `${terrain.ciremai.ridges[i]}L1600 400L0 400z`;
 </script>
 
-<footer class="relative bg-sapala-inkdeep text-sapala-cream">
-	<!-- Mountain ridge cap -->
-	<div class="absolute -top-px left-0 right-0 h-10 overflow-hidden leading-none">
-		<svg viewBox="0 0 1440 60" class="h-full w-full" preserveAspectRatio="none">
-			<path d="M0,60 L0,30 L240,5 L480,35 L720,8 L960,38 L1200,10 L1440,32 L1440,60 Z" fill="#0E2740" />
+<footer data-tone="forest">
+	<div class="wrap top">
+		<p class="statement">{siteData.pledge}.</p>
+		<nav aria-label="Kaki halaman">
+			<ul>
+				{#each navLinks as link}<li><a class="link" href={link.href}>{link.label}</a></li>{/each}
+			</ul>
+		</nav>
+		<address class="quiet">
+			{siteData.basecamp}<br />{siteData.address}
+			<span class="row">
+				<a class="link" href={siteData.social.instagram} target="_blank" rel="noreferrer">Instagram</a>
+				<a class="link" href={siteData.social.youtube} target="_blank" rel="noreferrer">YouTube</a>
+			</span>
+		</address>
+	</div>
+
+	<!-- The wordmark sits behind the actual ridge line of Ciremai. -->
+	<div class="horizon" aria-hidden="true">
+		<span class="giant">SAPALA&nbsp;67</span>
+		<svg viewBox="0 0 1600 400" preserveAspectRatio="none">
+			<path d={ridge(1)} fill="#26352a" />
+			<path d={ridge(2)} fill="#1a251d" />
 		</svg>
 	</div>
 
-	<!-- Main Footer -->
-	<div class="mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-			<!-- Brand -->
-			<div class="lg:col-span-1">
-				<div class="mb-5 flex items-center gap-3">
-					<div class="h-12 w-12 overflow-hidden rounded-full ring-2 ring-white/20">
-						<img src="/logo.png" alt="Logo SAPALA 67" class="h-full w-full object-cover" />
-					</div>
-					<div>
-						<h3 class="font-heading text-xl font-bold text-white">SAPALA 67</h3>
-						<p class="text-[10px] tracking-[0.15em] text-sapala-sky">SANTRI PECINTA ALAM</p>
-					</div>
-				</div>
-				<p class="mb-3 font-serif text-lg italic text-sapala-sky">“{siteData.moto}”</p>
-				<p class="mb-5 text-sm leading-relaxed text-sapala-cream/60">
-					Organisasi pecinta alam yang bermarkas di Pesantren Persatuan Islam 67 Benda, Tasikmalaya.
-				</p>
-				<div class="flex gap-3">
-					<a href={siteData.social.instagram} target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sapala-cream/70 transition-all duration-300 hover:border-sapala-red hover:bg-sapala-red hover:text-white">
-						<Instagram class="h-4 w-4" />
-					</a>
-					<a href={siteData.social.youtube} target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sapala-cream/70 transition-all duration-300 hover:border-sapala-red hover:bg-sapala-red hover:text-white">
-						<Youtube class="h-4 w-4" />
-					</a>
-					<a href={siteData.social.whatsapp} target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sapala-cream/70 transition-all duration-300 hover:border-green-400 hover:bg-green-500 hover:text-white">
-						<MessageCircle class="h-4 w-4" />
-					</a>
-				</div>
-			</div>
-
-			<!-- Navigation -->
-			<div>
-				<h4 class="mb-5 font-heading text-lg font-semibold text-sapala-sky">Navigasi</h4>
-				<ul class="space-y-3">
-					{#each navLinks as link}
-						<li>
-							<a href={link.href} class="text-sm text-sapala-cream/60 transition-colors duration-300 hover:text-sapala-sky">
-								{link.label}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</div>
-
-			<!-- Quick Links -->
-			<div>
-				<h4 class="mb-5 font-heading text-lg font-semibold text-sapala-sky">Akses Cepat</h4>
-				<ul class="space-y-3">
-					{#each [['tentang', 'Tentang Kami'], ['kegiatan', 'Kegiatan'], ['galeri', 'Galeri Foto'], ['artikel', 'Artikel'], ['kontak', 'Hubungi Kami']] as [id, label]}
-						<li>
-							<a href={'/#' + id} class="text-sm text-sapala-cream/60 transition-colors duration-300 hover:text-sapala-sky">{label}</a>
-						</li>
-					{/each}
-				</ul>
-			</div>
-
-			<!-- Contact -->
-			<div>
-				<h4 class="mb-5 font-heading text-lg font-semibold text-sapala-sky">Kontak</h4>
-				<ul class="space-y-4">
-					<li class="flex items-start gap-3">
-						<MapPin class="mt-1 h-4 w-4 flex-shrink-0 text-sapala-earth" />
-						<span class="text-sm text-sapala-cream/60">{siteData.address}</span>
-					</li>
-					<li class="flex items-center gap-3">
-						<Mail class="h-4 w-4 flex-shrink-0 text-sapala-earth" />
-						<a href="mailto:{siteData.email}" class="text-sm text-sapala-cream/60 transition-colors hover:text-sapala-sky">{siteData.email}</a>
-					</li>
-					<li class="flex items-center gap-3">
-						<Phone class="h-4 w-4 flex-shrink-0 text-sapala-earth" />
-						<a href="tel:{siteData.phone}" class="text-sm text-sapala-cream/60 transition-colors hover:text-sapala-sky">{siteData.phone}</a>
-					</li>
-					<li class="flex items-start gap-3">
-						<Compass class="mt-1 h-4 w-4 flex-shrink-0 text-sapala-earth" />
-						<span class="text-sm text-sapala-cream/60">{siteData.basecamp}</span>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</div>
-
-	<!-- Bottom Bar -->
-	<div class="border-t border-white/10">
-		<div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-			<div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-				<p class="text-center text-sm text-sapala-cream/50 md:text-left">
-					© {new Date().getFullYear()} SAPALA 67 Tasikmalaya. Made with
-					<Heart class="inline h-3 w-3 text-sapala-red" /> untuk alam.
-				</p>
-				<button onclick={scrollToTop} class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sapala-cream/70 transition-all duration-300 hover:border-sapala-sky hover:bg-sapala-sky hover:text-sapala-inkdeep" aria-label="Kembali ke atas">
-					<ArrowUp class="h-4 w-4" />
-				</button>
-			</div>
+	<div class="base">
+		<div class="wrap meta">
+			<span>© {year} {siteData.fullName}</span>
+			<span>Puncak Ciremai {formatCoord(-6.892, 108.408)}</span>
+			<button type="button" onclick={toggleAmbient} aria-pressed={ambient.on}>
+				{#if ambient.on}<Volume2 size={16} aria-hidden="true" /> Suara angin menyala{:else}<VolumeX size={16} aria-hidden="true" /> Suara angin mati{/if}
+			</button>
+			<a href="#isi">Turun ke basecamp<span class="sr-only">, awal halaman</span></a>
 		</div>
 	</div>
 </footer>
+
+<style>
+	footer {
+		position: relative;
+		/* Slides over the altimeter, whose climb is finished by now. */
+		z-index: 41;
+		overflow: clip;
+	}
+	.top {
+		display: grid;
+		gap: 3rem;
+		padding-top: clamp(4rem, 9vw, 9rem);
+	}
+	.top .statement {
+		max-width: 7ch;
+	}
+	ul {
+		columns: 2;
+		column-gap: 2rem;
+	}
+	address {
+		max-width: 24rem;
+		font-style: normal;
+	}
+	.row {
+		display: flex;
+		gap: 1.5rem;
+		margin-top: 0.75rem;
+		color: var(--fg);
+	}
+	.horizon {
+		position: relative;
+		margin-top: clamp(2rem, 5vw, 5rem);
+		height: clamp(11rem, 33vw, 38rem);
+	}
+	.horizon .giant {
+		position: absolute;
+		inset: 0 0 auto;
+		text-align: center;
+		font-size: 28vw;
+		font-weight: 900;
+		color: var(--sand);
+		white-space: nowrap;
+	}
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.base {
+		position: relative;
+		background: #1a251d;
+	}
+	.base .wrap {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 2rem;
+		padding-block: 0.75rem max(1.25rem, env(safe-area-inset-bottom));
+	}
+	.base button,
+	.base a {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.base button:hover,
+	.base a:hover {
+		color: var(--fg);
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+	}
+	@media (min-width: 900px) {
+		.top {
+			grid-template-columns: 1.4fr 1fr 1fr;
+		}
+	}
+</style>

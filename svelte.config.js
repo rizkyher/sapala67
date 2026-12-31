@@ -5,7 +5,8 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
 	preprocess: vitePreprocess(),
 	kit: {
-		adapter: adapter(),
+		// Folders, not single files: Cloudflare caps this list at 100 rules and the photo archive alone passes that.
+		adapter: adapter({ routes: { include: ['/*'], exclude: ['<build>', '/images/*', '/terrain/*', '/logo.png', '/robots.txt', '/favicon*', '/apple-touch-icon.png'] } }),
 		prerender: {
 			// Placeholder photos under /images/* are supplied later by the editors;
 			// don't fail the build while they're still missing.
