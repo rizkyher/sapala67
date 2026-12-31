@@ -23,6 +23,7 @@ export const GET: RequestHandler = async ({ platform }) => {
 		{ loc: base, priority: '1.0', changefreq: 'weekly' },
 		{ loc: `${base}/tentang`, priority: '0.9', changefreq: 'monthly' },
 		{ loc: `${base}/kegiatan`, priority: '0.9', changefreq: 'weekly' },
+		{ loc: `${base}/artikel`, priority: '0.9', changefreq: 'weekly' },
 		{ loc: `${base}/goal`, priority: '0.8', changefreq: 'monthly' },
 		...dynamic
 	];

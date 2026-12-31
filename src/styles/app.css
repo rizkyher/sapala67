@@ -1,185 +1,343 @@
+@import '@fontsource-variable/sofia-sans';
+@import '@fontsource-variable/sofia-sans-extra-condensed';
+@import '@fontsource-variable/sometype-mono';
+
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-@import '@fontsource-variable/cinzel';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/cormorant-garamond';
-
 @layer base {
 	:root {
-		--color-sky: #8bcbee;
-		--color-primary: #1b7fbf;
-		--color-deep: #155e8c;
-		--color-ink: #163a5f;
-		--color-earth: #e89a5e;
-		--color-clay: #c2703b;
-		--color-red: #d5232b;
-		--color-sand: #f4e3c8;
-		--color-cream: #fbf5ea;
+		--forest: #101812;
+		--forest-raised: #19241c;
+		--pine: #344637;
+		--moss: #818b70;
+		--cream: #ede9df;
+		--sand: #c5a477;
+		--signal: #d8753d;
+		/* Signal Orange reaches only 2.6:1 on cream, so text on light surfaces uses this darker cut. */
+		--signal-ink: #96451a;
+
+		--font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+		--font-body: 'Sofia Sans Variable', system-ui, sans-serif;
+		--font-mono: 'Sometype Mono Variable', ui-monospace, monospace;
+
+		--text-meta: 0.8125rem;
+		--text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+		--text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+		--text-title: clamp(2rem, 1.6rem + 1.8vw, 3.5rem);
+		--text-statement: clamp(2.75rem, 1.7rem + 5vw, 7.25rem);
+		--text-giant: clamp(5rem, 2rem + 14vw, 17rem);
+
+		--gutter: clamp(1.25rem, 4vw, 4.5rem);
+		--space-chapter: clamp(4rem, 1.5rem + 10.7vw, 12rem);
+		--nav-h: 4.5rem;
+
+		--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+		--ease-in-out: cubic-bezier(0.65, 0, 0.2, 1);
+	}
+
+	/* A tone sets the surface and every colour that must stay legible on it. */
+	:root,
+	[data-tone='forest'] {
+		--bg: var(--forest);
+		--fg: var(--cream);
+		--fg-2: #b3b9a3;
+		--line: rgb(237 233 223 / 0.18);
+		--accent: var(--signal);
+		--field: rgb(237 233 223 / 0.5);
+	}
+	[data-tone='pine'] {
+		--bg: var(--pine);
+		--fg: var(--cream);
+		--fg-2: #cdd0bf;
+		--line: rgb(237 233 223 / 0.24);
+		--accent: #f0a878;
+		--field: rgb(237 233 223 / 0.6);
+	}
+	[data-tone='cream'] {
+		--bg: var(--cream);
+		--fg: var(--forest);
+		--fg-2: #48564a;
+		--line: rgb(16 24 18 / 0.18);
+		--accent: var(--signal-ink);
+		--field: rgb(16 24 18 / 0.55);
+	}
+	[data-tone='sand'] {
+		--bg: var(--sand);
+		--fg: var(--forest);
+		--fg-2: #2f3a2c;
+		--line: rgb(16 24 18 / 0.28);
+		--accent: var(--forest);
+		--field: rgb(16 24 18 / 0.6);
+	}
+	[data-tone] {
+		background-color: var(--bg);
+		color: var(--fg);
 	}
 
 	html {
-		scroll-behavior: auto;
-		scroll-padding-top: 5.5rem;
+		background: var(--forest);
+		scroll-padding-top: var(--nav-h);
+		-webkit-text-size-adjust: 100%;
 	}
-
 	body {
-		@apply bg-sapala-cream font-body text-sapala-ink antialiased;
+		@apply font-body antialiased;
+		font-size: var(--text-body);
+		line-height: 1.55;
+		overflow-x: clip;
 	}
-
 	::selection {
-		@apply bg-sapala-red/90 text-white;
+		background: var(--signal);
+		color: var(--forest);
 	}
-
-	::-webkit-scrollbar {
-		width: 10px;
+	:focus-visible {
+		outline: 2px solid var(--accent, var(--signal));
+		outline-offset: 4px;
 	}
-
-	::-webkit-scrollbar-track {
-		@apply bg-sapala-parchment;
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
 	}
-
-	::-webkit-scrollbar-thumb {
-		@apply rounded-full bg-sapala-primary/50;
+	p {
+		text-wrap: pretty;
 	}
-
-	::-webkit-scrollbar-thumb:hover {
-		@apply bg-sapala-primary;
+	::placeholder {
+		color: rgb(16 24 18 / 0.68);
+		opacity: 1;
+	}
+	button,
+	a,
+	label,
+	select {
+		touch-action: manipulation;
+	}
+	dialog {
+		color: inherit;
+		max-width: none;
+		max-height: none;
 	}
 }
 
 @layer components {
-	.section-heading {
-		@apply font-heading text-3xl font-bold tracking-wide text-sapala-ink md:text-4xl lg:text-5xl;
+	.wrap {
+		width: 100%;
+		max-width: 110rem;
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+	}
+	/* Leaves the altimeter its own margin on screens wide enough to show it. */
+	@media (min-width: 1280px) and (min-height: 640px) {
+		body:has(.rail) main .wrap {
+			padding-right: max(var(--gutter), 7rem);
+		}
+	}
+	/* The nav bar slides away on the way down, so a chapter link can land flush with the top edge. */
+	section[id] {
+		scroll-margin-top: calc(var(--nav-h) * -1);
+	}
+	.chapter {
+		position: relative;
+		padding-block: var(--space-chapter);
 	}
 
-	.section-subheading {
-		@apply mx-auto max-w-2xl font-serif text-lg text-sapala-ink/70 md:text-xl;
+	.giant,
+	.statement,
+	.title {
+		font-family: var(--font-display);
+		font-weight: 800;
+		letter-spacing: -0.005em;
+	}
+	.giant {
+		font-size: var(--text-giant);
+		line-height: 0.8;
+		text-transform: uppercase;
+	}
+	.statement {
+		font-size: var(--text-statement);
+		line-height: 0.92;
+	}
+	.title {
+		font-size: var(--text-title);
+		line-height: 0.98;
+	}
+	.lead {
+		font-size: var(--text-lead);
+		line-height: 1.35;
+	}
+	/* Mono is reserved for measured things: dates, coordinates, elevations, counts. */
+	.meta {
+		font-family: var(--font-mono);
+		font-size: var(--text-meta);
+		line-height: 1.5;
+		color: var(--fg-2);
+	}
+	.quiet {
+		color: var(--fg-2);
 	}
 
-	/* Eyebrow badge above each section title */
-	.eyebrow {
-		@apply inline-flex items-center gap-2 rounded-full border border-sapala-ink/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-sapala-primary shadow-sm;
+	.btn {
+		display: inline-flex;
+		min-height: 3.25rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.625rem;
+		padding: 0.75rem 1.5rem;
+		border-radius: 2px;
+		background: var(--signal);
+		color: var(--forest);
+		font-weight: 700;
+		line-height: 1.2;
+		transition:
+			background-color 0.25s,
+			color 0.25s;
+	}
+	.btn:active {
+		transform: translateY(1px);
+	}
+	.btn[disabled] {
+		opacity: 0.6;
+		cursor: progress;
+	}
+	.btn-line {
+		background: transparent;
+		color: var(--fg);
+		box-shadow: inset 0 0 0 1px var(--field);
+	}
+	/* Only where a pointer can leave again: on touch, a hover colour stays behind after the tap. */
+	@media (hover: hover) {
+		.btn:hover {
+			background: var(--cream);
+		}
+		.btn-line:hover {
+			background: var(--fg);
+			color: var(--bg);
+		}
+		[data-tone='cream'] .btn:not(.btn-line):hover,
+		[data-tone='sand'] .btn:not(.btn-line):hover {
+			background: var(--forest);
+			color: var(--cream);
+		}
+	}
+	@media (hover: none) {
+		a,
+		button {
+			-webkit-tap-highlight-color: transparent;
+		}
+		a:active,
+		button:active {
+			opacity: 0.65;
+		}
 	}
 
-	.eyebrow-earth {
-		@apply inline-flex items-center gap-2 rounded-full border border-sapala-clay/25 bg-sapala-sand/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-sapala-clay shadow-sm;
+	.link {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 650;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.35em;
+		transition: text-decoration-thickness 0.2s;
+	}
+	.link:hover {
+		text-decoration-thickness: 3px;
 	}
 
-	/* Warm paper card — replaces the old dark glass card */
-	.glass-card {
-		@apply rounded-2xl border border-sapala-ink/10 bg-white/80 shadow-card backdrop-blur-sm;
+	/* Text tabs shared by the gallery and the journal filters. */
+	.tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.5rem;
+	}
+	.tabs button {
+		min-height: 2.75rem;
+		border-bottom: 2px solid transparent;
+		color: var(--fg-2);
+		font-weight: 600;
+		transition:
+			color 0.2s,
+			border-color 0.2s;
+	}
+	.tabs button:hover {
+		color: var(--fg);
+	}
+	.tabs button[aria-pressed='true'] {
+		border-color: var(--accent);
+		color: var(--fg);
 	}
 
-	.paper-card {
-		@apply rounded-2xl border border-sapala-ink/10 bg-white shadow-card;
+	.field {
+		display: block;
+		width: 100%;
+		min-height: 3.25rem;
+		border: 0;
+		border-bottom: 1px solid var(--field);
+		border-radius: 0;
+		background: transparent;
+		padding: 0.75rem 0;
+		color: var(--fg);
+		font-size: 1.125rem;
+	}
+	.field::placeholder {
+		color: var(--fg-2);
+		opacity: 1;
+	}
+	.field:focus {
+		outline: none;
+		border-color: var(--accent);
+		box-shadow: 0 1px 0 var(--accent);
+	}
+	.field[aria-invalid='true'] {
+		border-color: var(--accent);
 	}
 
-	.gradient-text {
-		@apply bg-gradient-to-br from-sapala-primary via-sapala-deep to-sapala-ink bg-clip-text text-transparent;
+	.grain::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		background: url('/images/grain.png');
+		opacity: 0.35;
 	}
 
-	/* Vintage emblem ring (double border like the badge) */
-	.emblem-ring {
-		@apply relative rounded-full border-2 border-sapala-ink/70;
-		box-shadow:
-			inset 0 0 0 5px var(--color-cream),
-			inset 0 0 0 7px rgba(22, 58, 95, 0.5);
-	}
-
-	.mountain-divider {
-		@apply h-24 w-full md:h-32;
-		clip-path: polygon(0 100%, 20% 60%, 40% 80%, 60% 40%, 80% 70%, 100% 30%, 100% 100%);
-	}
-
-	.text-shadow-soft {
-		text-shadow: 0 2px 18px rgba(255, 255, 255, 0.6);
-	}
-
-	/* Primary CTA — deep brand blue */
-	.btn-primary {
-		@apply inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-br from-sapala-primary to-sapala-deep px-6 py-3 font-semibold text-white shadow-lg shadow-sapala-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-sapala-primary/30 active:scale-95;
-	}
-
-	/* Accent CTA — the crimson compass-star red */
-	.btn-accent {
-		@apply inline-flex min-h-12 items-center gap-2 rounded-full bg-sapala-red px-6 py-3 font-semibold text-white shadow-lg shadow-sapala-red/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-sapala-ember hover:shadow-xl hover:shadow-sapala-red/30 active:scale-95;
-	}
-
-	.btn-outline {
-		@apply inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-sapala-ink/25 px-6 py-3 font-semibold text-sapala-ink transition-all duration-300 hover:border-sapala-ink hover:bg-sapala-ink hover:text-white active:scale-95;
-	}
-
-	.hero-kicker {
-		@apply inline-flex items-center gap-2 border border-white/25 bg-white/10 px-3 py-2 text-[10px] font-bold tracking-[0.2em] text-sapala-sky backdrop-blur-sm;
-	}
-
-	.hero-primary {
-		@apply inline-flex min-h-12 items-center gap-2 bg-sapala-earth px-5 py-3 text-sm font-bold text-sapala-inkdeep transition duration-200 hover:bg-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-sapala-inkdeep;
-	}
-
-	.hero-link {
-		@apply inline-flex min-h-12 items-center gap-2 px-3 py-3 text-sm font-semibold text-white transition duration-200 hover:text-sapala-earth focus:outline-none focus:ring-2 focus:ring-white;
-	}
-
+	/* Admin panel */
 	.goal-label {
-		@apply text-[10px] font-bold uppercase tracking-[0.22em];
+		@apply font-mono text-xs;
 	}
-
-	.goal-shell {
-		@apply grid overflow-hidden rounded-2xl border border-sapala-ink/10 bg-white shadow-lift lg:grid-cols-[.8fr_1.2fr];
+	.btn-primary {
+		@apply inline-flex min-h-12 items-center gap-2 rounded-[2px] bg-pine px-5 py-3 font-semibold text-cream transition-colors duration-200 hover:bg-forest;
 	}
-
-	.goal-compass {
-		@apply relative overflow-hidden bg-sapala-inkdeep p-7 md:p-10;
+	.btn-outline {
+		@apply inline-flex min-h-12 items-center gap-2 rounded-[2px] border border-forest/40 px-5 py-3 font-semibold text-forest transition-colors duration-200 hover:bg-forest hover:text-cream;
 	}
-
-	.goal-grid {
-		@apply absolute -bottom-20 -left-20 h-80 w-80 rounded-full border border-sapala-sky/20;
-		box-shadow: 0 0 0 48px rgba(139, 203, 238, 0.05), 0 0 0 96px rgba(139, 203, 238, 0.04);
-	}
-
-	.goal-ring {
-		@apply relative grid h-24 w-24 place-items-center rounded-full bg-sapala-inkdeep text-lg font-bold text-white;
-		background: conic-gradient(var(--color-earth) var(--progress), rgba(255,255,255,.15) 0);
-	}
-
-	.goal-ring::before { content: ''; @apply absolute inset-2 rounded-full bg-sapala-inkdeep; }
-	.goal-ring span { @apply relative z-10; }
-	.goal-workspace { @apply p-7 md:p-10; }
-	.goal-choice { @apply min-h-36 rounded-xl border border-sapala-ink/10 p-4 text-left transition duration-200 hover:border-sapala-primary/40 hover:bg-sapala-skysoft/30 focus:outline-none focus:ring-2 focus:ring-sapala-primary; }
-	.goal-choice-active { @apply border-sapala-primary bg-sapala-skysoft/50 shadow-card; }
-	.goal-input { @apply min-h-12 w-full border border-sapala-ink/20 bg-white px-4 text-base text-sapala-ink outline-none transition placeholder:text-sapala-ink/40 focus:border-sapala-primary focus:ring-2 focus:ring-sapala-primary/20; }
-	.goal-check { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sapala-ink/25 text-transparent transition duration-200 hover:border-sapala-primary hover:text-sapala-primary focus:outline-none focus:ring-2 focus:ring-sapala-primary; }
-	.goal-done { @apply border-sapala-primary bg-sapala-primary text-white hover:text-white; }
 }
 
-@layer utilities {
-	.animate-delay-100 {
-		animation-delay: 100ms;
+/* Image-to-detail transitions between pages. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.35s;
+	animation-timing-function: var(--ease-in-out);
+}
+::view-transition-group(*) {
+	animation-duration: 0.55s;
+	animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
 	}
-	.animate-delay-200 {
-		animation-delay: 200ms;
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
 	}
-	.animate-delay-300 {
-		animation-delay: 300ms;
-	}
-	.animate-delay-400 {
-		animation-delay: 400ms;
-	}
-	.animate-delay-500 {
-		animation-delay: 500ms;
-	}
-	.animate-delay-600 {
-		animation-delay: 600ms;
-	}
-	.animate-delay-700 {
-		animation-delay: 700ms;
-	}
-	.animate-delay-800 {
-		animation-delay: 800ms;
-	}
-	.writing-mode-vertical { writing-mode: vertical-rl; }
-	@media (prefers-reduced-motion: reduce) { *, ::before, ::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 }

@@ -2,9 +2,22 @@
 <html lang="id">
 	<head>
 		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#101812" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#8BCBEE" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<script>
+			// Decided before first paint: is motion available, and has this visitor seen the intro?
+			(function (root) {
+				root.classList.add('js');
+				try {
+					if (localStorage.getItem('sapala67-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches)
+						root.classList.add('skip-intro');
+				} catch (e) {
+					root.classList.add('skip-intro');
+				}
+			})(document.documentElement);
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

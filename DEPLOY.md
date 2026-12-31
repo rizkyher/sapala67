@@ -11,10 +11,13 @@ Pastikan sudah masuk ke akun Cloudflare yang tepat, lalu jalankan:
 ```bash
 npm install
 npm run check
+npm test
 npm run build
 npm run db:migrate
 npm run deploy:pages
 ```
+
+Migrasi `0003_verified_content.sql` mengganti konten contoh dengan kegiatan yang tercatat di Instagram resmi. Jalankan `db:migrate` sebelum `deploy:pages`, supaya halaman baru langsung menemukan datanya.
 
 Perintah terakhir akan menerbitkan versi produksi ke [sapala67.pages.dev](https://sapala67.pages.dev/). Migrasi basis data aman dijalankan ulang; hanya migrasi baru yang akan diterapkan.
 
@@ -22,8 +25,10 @@ Perintah terakhir akan menerbitkan versi produksi ke [sapala67.pages.dev](https:
 
 ```bash
 npm run build
-npm run cf:dev .svelte-kit/cloudflare
+npm run cf:dev
 ```
+
+Untuk melihatnya di HP yang memakai Wi-Fi yang sama, jalankan `npm run dev -- --host`, lalu buka alamat `Network` yang tampil.
 
 ## Domain sendiri
 

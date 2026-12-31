@@ -14,7 +14,7 @@
 	const label = 'mb-1.5 block text-sm font-medium text-sapala-ink/70';
 </script>
 
-<form method="POST" enctype="multipart/form-data" {action} class="space-y-5 rounded-2xl border border-sapala-ink/10 bg-white p-4 shadow-card sm:p-6">
+<form method="POST" enctype="multipart/form-data" {action} class="space-y-5 rounded-2xl border border-sapala-ink/10 bg-white p-4 sm:p-6">
 	{#if error}
 		<p class="rounded-lg border border-sapala-red/30 bg-sapala-red/10 px-3 py-2 text-sm text-sapala-red">{error}</p>
 	{/if}
@@ -26,7 +26,7 @@
 
 	<div class="grid gap-4 sm:grid-cols-2">
 		<div>
-			<label class={label} for="slug">Slug <span class="font-normal text-sapala-ink/40">(opsional, otomatis dari judul)</span></label>
+			<label class={label} for="slug">Slug <span class="font-normal text-sapala-ink/75">(opsional, otomatis dari judul)</span></label>
 			<input id="slug" name="slug" value={values.slug ?? ''} placeholder="otomatis-dari-judul" class={input} />
 		</div>
 		<div>
@@ -35,7 +35,7 @@
 		</div>
 	</div>
 
-	<div class="grid gap-4 sm:grid-cols-3">
+	<div class="grid gap-4 sm:grid-cols-2">
 		<div>
 			<label class={label} for="author">Penulis</label>
 			<input id="author" name="author" value={values.author ?? ''} class={input} />
@@ -44,19 +44,15 @@
 			<label class={label} for="date">Tanggal</label>
 			<input id="date" name="date" type="date" value={values.date ?? ''} class={input} />
 		</div>
-		<div>
-			<label class={label} for="read_time">Waktu Baca</label>
-			<input id="read_time" name="read_time" value={values.read_time ?? ''} placeholder="5 menit" class={input} />
-		</div>
 	</div>
 
 	<div>
 		<label class={label} for="upload">Upload gambar sampul</label>
 		<input id="upload" name="upload" type="file" accept="image/jpeg,image/png,image/webp" class="block min-h-12 w-full text-sm text-sapala-ink file:mr-3 file:rounded-lg file:border-0 file:bg-sapala-primary file:px-3 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-sapala-deep" />
-		<p class="mt-1.5 text-xs text-sapala-ink/50">JPG, PNG, atau WebP · maksimal 8 MB. Upload akan menggantikan URL di bawah ini.</p>
+		<p class="mt-1.5 text-xs text-sapala-ink/75">JPG, PNG, atau WebP · maksimal 8 MB. Upload akan menggantikan URL di bawah ini.</p>
 	</div>
 	<div>
-		<label class={label} for="image">URL gambar <span class="font-normal text-sapala-ink/40">(opsional)</span></label>
+		<label class={label} for="image">URL gambar <span class="font-normal text-sapala-ink/75">(opsional)</span></label>
 		<input id="image" name="image" value={values.image ?? ''} placeholder="Gunakan bila foto sudah tersedia online" class={input} />
 	</div>
 
@@ -66,7 +62,7 @@
 	</div>
 
 	<div>
-		<label class={label} for="content">Isi Artikel <span class="font-normal text-sapala-ink/40">(pisahkan paragraf dengan baris kosong)</span></label>
+		<label class={label} for="content">Isi Artikel <span class="font-normal text-sapala-ink/75">(pisahkan paragraf dengan baris kosong)</span></label>
 		<textarea id="content" name="content" rows="10" class="{input} resize-y font-body">{values.content ?? ''}</textarea>
 	</div>
 
