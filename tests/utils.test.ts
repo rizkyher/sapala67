@@ -5,6 +5,7 @@ import { project } from '../src/lib/utils/geo.ts';
 import { matchArticle, paragraphs, readingTime } from '../src/lib/utils/text.ts';
 import { parseGoals } from '../src/lib/utils/goals.ts';
 import { widen } from '../src/lib/utils/wall.ts';
+import { needsLogin } from '../src/lib/utils/access.ts';
 
 test('jakartaToday rolls over at midnight in Tasikmalaya, not UTC', () => {
 	assert.equal(jakartaToday(new Date('2026-12-30T16:59:00Z')), '2026-12-30');
@@ -87,4 +88,9 @@ test('widens the gallery tiles that would leave a hole on a two-column phone wal
 	assert.deepEqual(widen(['tall']), [0]);
 	assert.deepEqual(widen(['tall', 'unit']), [1, 0]);
 	assert.deepEqual(widen([]), []);
+});
+
+test('every admin route needs a login except signing in and first setup', () => {
+	for (const id of ['/admin', '/admin/messages', '/admin/articles/[id]', '/admin/a-page-added-later']) assert.equal(needsLogin(id), true, id);
+	for (const id of ['/admin/login', '/admin/setup', '/', '/artikel/[slug]', '/administrasi', null]) assert.equal(needsLogin(id), false, String(id));
 });
